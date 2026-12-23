@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "CatalystNeuro skills for standardization and analysis of open neurophysiology data.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
@@ -40,12 +40,16 @@
     },
     {
       "name": "nwb-convert",
-      "description": "Convert neurophysiology data to NWB format and publish on DANDI. Guides through experiment discovery, data inspection, metadata collection, synchronization, code generation, ontology annotation, testing, upload, and Dandiset metadata. Generates a pip-installable conversion repo using NeuroConv and PyNWB.",
-      "source": "./",
-      "version": "0.2.0",
+      "description": "Convert neurophysiology data to NWB format and publish on DANDI. Guides through experiment discovery, data inspection, metadata collection, synchronization, code generation, ontology annotation, testing, upload, and Dandiset metadata. Generates a pip-installable conversion repo using NeuroConv and PyNWB. Maintained by NWB in NeurodataWithoutBorders/nwb-skills.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/NeurodataWithoutBorders/nwb-skills.git",
+        "path": "nwb-convert",
+        "ref": "main"
+      },
       "strict": false,
       "skills": [
-        "./nwb-convert"
+        "./"
       ],
       "dependencies": [
         "dandiset-metadata"
@@ -55,10 +59,13 @@
       "name": "spyglass-convert",
       "description": "Convert neurophysiology data to Spyglass-compatible NWB format and insert into a Spyglass (DataJoint) database, for ARC conversion projects. Guides through environment setup, Spyglass-compatible NWB conversion, session insertion, table verification, and a tutorial notebook.",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "strict": false,
       "skills": [
         "./spyglass-convert"
+      ],
+      "dependencies": [
+        "nwb-convert"
       ]
     },
     {

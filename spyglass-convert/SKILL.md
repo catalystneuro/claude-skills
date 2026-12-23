@@ -112,28 +112,34 @@ $file: ./phases/10-notebook.md
   vs. open a Spyglass issue; SpyglassMixin + dj.Imported implementation pattern
 
 **Shared with nwb-convert** (read these on demand from the nwb-convert skill):
-- `../nwb-convert/knowledge/repo-structure.md` — repo file templates (pyproject.toml,
+
+The nwb-convert skill is maintained in https://github.com/NeurodataWithoutBorders/nwb-skills and is
+installed as a dependency of this one. Paths that start with `nwb-convert/` are relative to
+that repository. Read them from the installed nwb-convert skill. If it is not installed,
+fetch them from `https://raw.githubusercontent.com/NeurodataWithoutBorders/nwb-skills/main/`.
+
+- `nwb-convert/knowledge/repo-structure.md` — repo file templates (pyproject.toml,
   directory naming conventions, CI workflow templates)
-- `../nwb-convert/knowledge/nwb-best-practices.md` — NWB conventions shared across
+- `nwb-convert/knowledge/nwb-best-practices.md` — NWB conventions shared across
   all conversions (timestamps, units, data orientation, etc.)
-- `../nwb-convert/knowledge/temporal-alignment.md` — code for each sync pattern, with real examples
-- `../nwb-convert/knowledge/conversion-patterns.md` — converter patterns, custom interfaces,
+- `nwb-convert/knowledge/temporal-alignment.md` — code for each sync pattern, with real examples
+- `nwb-convert/knowledge/conversion-patterns.md` — converter patterns, custom interfaces,
   and session discovery, with real examples
-- `../nwb-convert/knowledge/reading-source-files.md` — MATLAB reading (pymatreader, matio, h5py),
+- `nwb-convert/knowledge/reading-source-files.md` — MATLAB reading (pymatreader, matio, h5py),
   text, and pickle files
-- `../nwb-convert/knowledge/pynwb-behavior.md` — behavior container types
+- `nwb-convert/knowledge/pynwb-behavior.md` — behavior container types
   (BehavioralTimeSeries, Position, PupilTracking, etc.)
-- `../nwb-convert/knowledge/pynwb-advanced-io.md` — H5DataIO compression, chunking,
+- `nwb-convert/knowledge/pynwb-advanced-io.md` — H5DataIO compression, chunking,
   DataChunkIterator for large data
-- `../nwb-convert/knowledge/pynwb-images.md` — ImageSeries, external file patterns
-- `../nwb-convert/knowledge/ndx-fiber-photometry.md` — REQUIRED for fiber photometry;
+- `nwb-convert/knowledge/pynwb-images.md` — ImageSeries, external file patterns
+- `nwb-convert/knowledge/ndx-fiber-photometry.md` — REQUIRED for fiber photometry;
   use `ndx-fiber-photometry` extension, never plain TimeSeries
-- `../nwb-convert/knowledge/pynwb-optogenetics.md` — Device → OptogeneticSite →
+- `nwb-convert/knowledge/pynwb-optogenetics.md` — Device → OptogeneticSite →
   OptogeneticSeries construction patterns
-- `../nwb-convert/knowledge/ndx-pose.md` — pose estimation (DeepLabCut, SLEAP)
-- `../nwb-convert/knowledge/pynwb-ophys-advanced.md` — ROI segmentation, motion
+- `nwb-convert/knowledge/ndx-pose.md` — pose estimation (DeepLabCut, SLEAP)
+- `nwb-convert/knowledge/pynwb-ophys-advanced.md` — ROI segmentation, motion
   correction (if lab has calcium imaging)
-- `../nwb-convert/knowledge/ndx-anatomical-localization.md` — atlas registration
+- `nwb-convert/knowledge/ndx-anatomical-localization.md` — atlas registration
   for electrode or imaging plane locations
 
 ## Note on Duplication
@@ -143,9 +149,8 @@ sync, code generation structure). Rather than duplicating content, phases in thi
 are intentionally thin: they contain only the Spyglass-specific additions and direct
 you to follow the corresponding nwb-convert phase for the shared baseline.
 
-The `$file:` directive currently uses `./` paths within a skill. Whether it supports
-`../` cross-skill paths is untested. Until confirmed, phases reference nwb-convert
-content textually rather than inlining it.
+The nwb-convert skill is a separate plugin, so phases reference its content by path and do
+not inline it with the `$file:` directive.
 
 ## Presenting Choices to the User
 
