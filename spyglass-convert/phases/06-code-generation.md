@@ -19,22 +19,22 @@ workflow. All of the following apply equally to Spyglass conversions:
 
 - **Step 4** — custom DataInterface guidelines (`get_metadata()` responsibility,
   `conversion` parameter, NWB type selection table, behavioral vs stimulus data). Read
-  nwb-convert Phase 5 Step 4 and `../nwb-convert/knowledge/nwb-best-practices.md` in full
+  nwb-convert Phase 5 Step 4 and `nwb-convert/knowledge/nwb-best-practices.md` in full
   before writing any custom `BaseDataInterface` subclass.
 - **Step 6** — `convert_all_sessions.py` pattern with `ProcessPoolExecutor`
 - **Step 8** — `README.md` generation with install and usage instructions
 
 For the full canonical `pyproject.toml` format (classifiers, `project.urls`,
 `dependency-groups.dev`, ruff/codespell config), see
-`../nwb-convert/knowledge/repo-structure.md` §2.
+`nwb-convert/knowledge/repo-structure.md` §2.
 
 Also read before writing code:
 - `knowledge/spyglass-nwb-requirements.md` — electrode columns, ndx_franklab_novela types
 - `knowledge/spyglass-custom-tables.md` — if lab-specific Spyglass tables are needed
-- `../nwb-convert/knowledge/nwb-best-practices.md` — NWB conventions that apply to all data types
-- `../nwb-convert/knowledge/pynwb-behavior.md` — behavior container types
-- `../nwb-convert/knowledge/pynwb-advanced-io.md` — H5DataIO compression for large arrays
-- `../nwb-convert/knowledge/conversion-patterns.md` §"Session Discovery" — session discovery patterns
+- `nwb-convert/knowledge/nwb-best-practices.md` — NWB conventions that apply to all data types
+- `nwb-convert/knowledge/pynwb-behavior.md` — behavior container types
+- `nwb-convert/knowledge/pynwb-advanced-io.md` — H5DataIO compression for large arrays
+- `nwb-convert/knowledge/conversion-patterns.md` §"Session Discovery" — session discovery patterns
 
 ### Step 1: Scaffold the Repository
 
@@ -66,7 +66,7 @@ Also read before writing code:
 
 ### Step 2: Write pyproject.toml
 
-Use the canonical CatalystNeuro format (see `../nwb-convert/knowledge/repo-structure.md` §2
+Use the canonical CatalystNeuro format (see `nwb-convert/knowledge/repo-structure.md` §2
 for the full template, and §8 for CI workflows and pre-commit config):
 
 ```toml
@@ -563,9 +563,9 @@ class <ConversionName>NWBConverter(NWBConverter):
 
 These data types have no dedicated Spyglass tables — store them using standard NWB
 extensions, same as nwb-convert. Read:
-- `../nwb-convert/knowledge/ndx-fiber-photometry.md` — use `ndx-fiber-photometry`,
+- `nwb-convert/knowledge/ndx-fiber-photometry.md` — use `ndx-fiber-photometry`,
   never plain `TimeSeries`. Add `ndx-fiber-photometry` to pyproject.toml dependencies.
-- `../nwb-convert/knowledge/pynwb-optogenetics.md` — `OptogeneticSeries` goes in
+- `nwb-convert/knowledge/pynwb-optogenetics.md` — `OptogeneticSeries` goes in
   `nwbfile.add_stimulus()`.
 
 Neither requires Spyglass-specific electrode columns or naming conventions. If the lab

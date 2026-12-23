@@ -36,7 +36,7 @@ git clone https://github.com/catalystneuro/claude-skills.git ~/claude-skills
 
 Then in Claude Code:
 ```
-/skill add ~/claude-skills/nwb-convert
+/skill add ~/claude-skills/using-nemos
 ```
 
 ### Verifying Installation
@@ -52,46 +52,15 @@ This will list all installed skills. You should see the skill name in the list.
 
 ### nwb-convert
 
-Convert neurophysiology data to [NWB](https://www.nwb.org/) format and publish on [DANDI](https://dandiarchive.org/). This skill acts as an expert NWB conversion specialist, guiding you through the entire conversion process:
+**Maintained by [NWB](https://github.com/NeurodataWithoutBorders/nwb-skills).** The `nwb-convert` skill, which guides you through converting data to NWB and publishing it on DANDI, has moved to [NeurodataWithoutBorders/nwb-skills](https://github.com/NeurodataWithoutBorders/nwb-skills). The `ndx-builder` skill for creating NWB extensions has moved there too. To install them:
 
-1. **Experiment Discovery** - Understand your data modalities, recording systems, and file organization
-2. **Data Inspection** - Automatically inspect files to identify formats, channels, and structure
-3. **Metadata Collection** - Gather required NWB metadata (subject, session, devices, electrodes)
-4. **Synchronization** - Analyze and plan temporal alignment across data streams
-5. **Code Generation** - Generate a complete, pip-installable conversion repo using [NeuroConv](https://neuroconv.readthedocs.io/)
-6. **Ontology Annotation** - Link species, strain, brain regions, body parts, institution, and experimenters to ontologies and registries (NCBITaxon, RRID, Allen atlases, UBERON, ROR, ORCID) inside each file. Also describe the values of categorical columns (trial outcomes, event codes) with a `MeaningsTable` and annotate them with HED.
-7. **Testing & Validation** - Convert one session, then every session, validate with NWB Inspector, and fix issues iteratively
-8. **Local Notebooks** - Write a review notebook per data stream and a demo notebook that load the converted files
-9. **DANDI Upload** - Organize and upload validated NWB files to the DANDI Archive
-10. **DANDI Metadata** - Fill in authors, funding, publications, and subject terms with the `dandiset-metadata` skill
-11. **Example Notebook** - Write a streaming example notebook and submit it to dandi/example-notebooks
-
-**Supported modalities:**
-- Extracellular electrophysiology (SpikeGLX, OpenEphys, Intan, Blackrock, Neuralynx, Plexon, TDT, Axona)
-- Spike sorting (Kilosort, Phy, SpykingCircus, MountainSort, YASS, Combinato)
-- Calcium imaging (ScanImage, Scanbox, Bruker, MicroManager, Miniscope, Hamamatsu)
-- Segmentation (Suite2p, CaImAn, EXTRACT, CellPose)
-- Behavior (DeepLabCut, SLEAP, FicTrac, video, custom formats)
-- Intracellular electrophysiology (ABF, WinWCP)
-
-**Usage:**
 ```
-/nwb-convert /path/to/your/data
+/plugin marketplace add NeurodataWithoutBorders/nwb-skills
+/plugin install nwb-convert@nwb-skills
+/plugin install ndx-builder@nwb-skills
 ```
 
-Or simply describe what you want to convert:
-- *"I have SpikeGLX recordings with Kilosort sorting and behavioral data from a VR task"*
-- *"Convert my two-photon calcium imaging data with Suite2p segmentation to NWB"*
-- *"Help me publish my electrophysiology dataset on DANDI"*
-
-**Knowledge base includes:**
-- Specifications of NeuroConv's interfaces, refreshed from the installed NeuroConv
-- The scaffold every conversion repo has (cookiecutter template)
-- A cookbook of converter patterns, custom interfaces, and metadata from real CatalystNeuro conversion repos
-- Temporal alignment for each synchronization pattern, and readers for MATLAB, text, and pickle files
-- NWB best practices, each tied to the NWB Inspector check that reports it
-- Guides for PyNWB types and NDX extensions (pose, fiber photometry, optogenetics, anatomical localization)
-- Ontology annotation with HERD, and value meanings with HED
+This marketplace still lists `nwb-convert` and installs it straight from that repository, so existing installations keep working.
 
 ### dandiset-metadata
 
@@ -159,8 +128,6 @@ After installing a skill, Claude Code will automatically use it when relevant. Y
 Each skill directory contains:
 - `SKILL.md` - Main skill definition with frontmatter (name, description, tools) and instructions
 - Reference files - Knowledge bases, patterns, and examples that the skill consults
-
-The `nwb-convert` skill is the most complex, with one instruction file per phase and a knowledge base that the phases consult.
 
 ## License
 

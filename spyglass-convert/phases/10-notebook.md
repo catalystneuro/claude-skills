@@ -6,7 +6,7 @@ pipeline and gives the lab a starting point for analysis via Spyglass.
 
 **Entry**: Phase 9 verification passed. All key Spyglass tables are populated.
 
-**Baseline**: Follow **nwb-convert Phase 8** and `../nwb-convert/knowledge/notebook-recipes.md`
+**Baseline**: Follow **nwb-convert Phase 8** and `nwb-convert/knowledge/notebook-recipes.md`
 for notebook writing guidelines. These apply unchanged:
 
 - **Step 1** (plan the notebook) — gather context, list data streams, present plan
